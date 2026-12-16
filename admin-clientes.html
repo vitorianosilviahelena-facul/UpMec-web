@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Clientes & Motos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+        <div class="menu-label">ADMINISTRAÇÃO</div>
+        <nav>
+          <a href="admin.html" class="nav-item">Controle Geral</a>
+          <a href="admin-fila.html" class="nav-item">Fila de Execução</a>
+          <a href="admin-clientes.html" class="nav-item active">Clientes & Motos</a>
+          <a href="admin-financeiro.html" class="nav-item">Faturamento & Caixa</a>
+        </nav>
+      </div>
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar cliente por nome ou placa...">
+        <div><strong>Heloisa Silva</strong> (Gerente / Admin)</div>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h1>Clientes & Motos</h1>
+          <p class="subtitle" style="margin-bottom: 0;">Base de clientes cadastrados e seus veículos.</p>
+        </div>
+        <button class="btn-yellow-sm" onclick="toggleFormCliente()">+ Novo Cliente</button>
+      </div>
+
+      <div id="boxNovoCliente" class="panel-box" style="display: none; margin-bottom: 24px;">
+        <h3 style="margin-bottom: 12px;">Cadastrar Novo Cliente (Busca Automática ViaCEP)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome Completo</label>
+            <input type="text" id="cliNome" placeholder="Ex: Carlos Eduardo">
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" id="cliTelefone" placeholder="(85) 99999-0000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CEP (Digite 8 números para buscar)</label>
+            <input type="text" id="cliCep" maxlength="9" placeholder="Ex: 62840000" onblur="buscarCep()">
+          </div>
+          <div class="form-group">
+            <label>Endereço / Cidade (Preenchido pela API)</label>
+            <input type="text" id="cliEndereco" placeholder="Aguardando CEP...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Moto</label>
+            <input type="text" id="cliMoto" placeholder="Ex: Honda Bros 160">
+          </div>
+          <div class="form-group">
+            <label>Placa</label>
+            <input type="text" id="cliPlaca" placeholder="Ex: PQR4A21">
+          </div>
+        </div>
+        <button type="button" class="btn-yellow-sm" onclick="adicionarClienteTabela()">Salvar Cliente</button>
+      </div>
+
+      <div class="panel-box">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid #e1e4e8; color: #656d76;">
+              <th style="padding: 12px;">Cliente</th>
+              <th style="padding: 12px;">Telefone</th>
+              <th style="padding: 12px;">Endereço / E-mail</th>
+              <th style="padding: 12px;">Moto Cadastrada</th>
+              <th style="padding: 12px;">Placa</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaClientes">
+            <tr style="border-bottom: 1px solid #f0f2f5;">
+              <td style="padding: 12px;"><strong>Silvia Helena</strong></td>
+              <td style="padding: 12px;">(85) 99876-5432</td>
+              <td style="padding: 12px;">helena@email.com</td>
+              <td style="padding: 12px;">Honda CG 160 Titan</td>
+              <td style="padding: 12px;">ABC1D23</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f0f2f5;">
+              <td style="padding: 12px;"><strong>Maria Thuane</strong></td>
+              <td style="padding: 12px;">(85) 99765-4321</td>
+              <td style="padding: 12px;">thuane@email.com</td>
+              <td style="padding: 12px;">Yamaha Fazer 250</td>
+              <td style="padding: 12px;">DEF4G56</td>
+            </tr>
+            <tr>
+              <td style="padding: 12px;"><strong>Samuel Sousa</strong></td>
+              <td style="padding: 12px;">(85) 99543-2109</td>
+              <td style="padding: 12px;">samuel@email.com</td>
+              <td style="padding: 12px;">Honda XRE 300</td>
+              <td style="padding: 12px;">MNO3C45</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="busca.js"></script>
+  <script>
+    function toggleFormCliente() {
+      const box = document.getElementById("boxNovoCliente");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    async function buscarCep() {
+      const cep = document.getElementById("cliCep").value.replace(/\D/g, "");
+      const campoEndereco = document.getElementById("cliEndereco");
+      if (cep.length !== 8) return;
+
+      campoEndereco.value = "Consultando ViaCEP...";
+      try {
+        const urlCep = "https://viacep.com.br" + `/ws/${cep}/json/`;
+        const resposta = await fetch(urlCep);
+        const dados = await resposta.json();
+        if (dados.erro) {
+          campoEndereco.value = "CEP não encontrado";
+        } else {
+          const rua = dados.logradouro ? `${dados.logradouro}, ` : "";
+          campoEndereco.value = `${rua}${dados.localidade} - ${dados.uf}`;
+        }
+      } catch (erro) {
+        campoEndereco.value = "Erro ao consultar CEP";
+      }
+    }
+
+    function adicionarClienteTabela() {
+      const nome = document.getElementById("cliNome").value;
+      const tel = document.getElementById("cliTelefone").value || "(85) 99999-0000";
+      const end = document.getElementById("cliEndereco").value || "Beberibe - CE";
+      const moto = document.getElementById("cliMoto").value || "Honda CG 160";
+      const placa = document.getElementById("cliPlaca").value.toUpperCase() || "ABC0D00";
+
+      if (!nome) {
+        alert("Informe o nome do cliente!");
+        return;
+      }
+
+      const tbody = document.getElementById("tabelaClientes");
+      tbody.innerHTML += `
+        <tr style="border-bottom: 1px solid #f0f2f5;">
+          <td style="padding: 12px;"><strong>${nome}</strong></td>
+          <td style="padding: 12px;">${tel}</td>
+          <td style="padding: 12px;">${end}</td>
+          <td style="padding: 12px;">${moto}</td>
+          <td style="padding: 12px;">${placa}</td>
+        </tr>
+      `;
+      document.getElementById("boxNovoCliente").style.display = "none";
+    }
+  </script>
+</body>
+</html>

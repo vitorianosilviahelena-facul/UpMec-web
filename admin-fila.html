@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Fila de Execução</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+        <div class="menu-label">ADMINISTRAÇÃO</div>
+        <nav>
+          <a href="admin.html" class="nav-item">Controle Geral</a>
+          <a href="admin-fila.html" class="nav-item active">Fila de Execução</a>
+          <a href="admin-clientes.html" class="nav-item">Clientes & Motos</a>
+          <a href="admin-financeiro.html" class="nav-item">Faturamento & Caixa</a>
+        </nav>
+      </div>
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Filtrar por mecânico ou OS...">
+        <div><strong>Heloisa Silva</strong> (Gerente / Admin)</div>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h1>Fila de Execução</h1>
+          <p class="subtitle" style="margin-bottom: 0;">Acompanhe o andamento das motos nos boxes da oficina.</p>
+        </div>
+        <button class="btn-yellow-sm" onclick="alert('Nova Ordem de Serviço aberta!')">+ Nova OS</button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="status-pill">BOX 01 • EM EXECUÇÃO</span>
+          <h4 style="margin-top: 8px;">Honda CG 160 Titan (ABC1D23)</h4>
+          <p><strong>Cliente:</strong> Silvia Helena</p>
+          <p><strong>Mecânico:</strong> Alan Ferreira</p>
+          <p style="margin-top: 8px;">Troca de óleo, filtro e pastilhas de freio.</p>
+        </div>
+
+        <div class="card">
+          <span class="status-pill">BOX 02 • EM EXECUÇÃO</span>
+          <h4 style="margin-top: 8px;">Yamaha Fazer 250 (DEF4G56)</h4>
+          <p><strong>Cliente:</strong> Maria Thuane</p>
+          <p><strong>Mecânico:</strong> Marcos Oliveira</p>
+          <p style="margin-top: 8px;">Substituição de kit relação e alinhamento.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge-yellow">AGUARDANDO PEÇA</span>
+          <h4 style="margin-top: 8px;">Honda XRE 300 (MNO3C45)</h4>
+          <p><strong>Cliente:</strong> Samuel Sousa</p>
+          <p><strong>Mecânico:</strong> Carlos Silva</p>
+          <p style="margin-top: 8px;">Revisão completa de suspensão dianteira.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="busca.js"></script>
+</body>
+</html>

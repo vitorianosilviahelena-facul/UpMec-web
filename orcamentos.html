@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Orçamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+        <div class="menu-label">ÁREA DO CLIENTE</div>
+        <nav>
+          <a href="dashboard.html" class="nav-item">Início</a>
+          <a href="veiculos.html" class="nav-item">Meus Veículos</a>
+          <a href="agendar.html" class="nav-item">Agendar Atendimento</a>
+          <a href="servicos.html" class="nav-item">Catálogo de Serviços</a>
+          <a href="agendamentos.html" class="nav-item">Meus Agendamentos</a>
+          <a href="acompanhamento.html" class="nav-item">Acompanhamento</a>
+          <a href="orcamentos.html" class="nav-item active">Orçamentos</a>
+        </nav>
+      </div>
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar orçamento...">
+        <div><strong>João da Silva</strong> (Cliente)</div>
+      </div>
+
+      <h1>Meus Orçamentos</h1>
+      <p class="subtitle">Aprove ou recuse os orçamentos gerados pela equipe técnica.</p>
+
+      <div class="panel-box" style="max-width: 650px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <span class="badge-yellow">ORÇAMENTO #0042</span>
+            <h3 style="margin-top: 6px;">Revisão Completa • Honda CG 160</h3>
+          </div>
+          <strong style="font-size: 22px;">R$ 180,00</strong>
+        </div>
+
+        <div class="summary-item"><span>Óleo Mobil 10W30 + Filtro</span><strong>R$ 65,00</strong></div>
+        <div class="summary-item"><span>Pastilha de freio dianteira</span><strong>R$ 45,00</strong></div>
+        <div class="summary-item"><span>Mão de obra especializada</span><strong>R$ 70,00</strong></div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <button class="btn-yellow-sm" onclick="alert('Orçamento aprovado com sucesso!')">✓ Aprovar Orçamento</button>
+          <button class="btn-outline" onclick="alert('Solicitação de revisão enviada ao mecânico.')">Solicitar revisão</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

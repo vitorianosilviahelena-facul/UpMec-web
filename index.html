@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Acesse sua conta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-left">
+      <div class="brand">
+        <div class="brand-icon">U</div>
+        <span>UpMec</span>
+      </div>
+      <div class="login-hero">
+        <span class="badge-yellow">Mecânica que move você</span>
+        <h1>Cuidamos da sua moto como se fosse nossa.</h1>
+        <p style="color: #8b949e;">Confiança, tecnologia e transparência em cada etapa do seu atendimento.</p>
+      </div>
+      <small style="color: #656d76;">© 2026 UpMec Oficina Multimarcas</small>
+    </div>
+
+    <div class="login-right">
+      <div class="login-box">
+        <span class="badge-yellow">Bem-vindo de volta</span>
+        <h2>Acesse sua conta</h2>
+        <p class="subtitle">Entre com seu e-mail e senha para continuar.</p>
+
+        <div class="role-switch">
+          <button type="button" id="btnCliente" class="active" onclick="escolherPerfil('cliente')">Sou cliente</button>
+          <button type="button" id="btnAdmin" onclick="escolherPerfil('admin')">Sou administrador</button>
+        </div>
+
+        <form id="formLogin" action="dashboard.html">
+          <div class="form-group">
+            <label>E-mail ou usuário</label>
+            <input type="email" placeholder="nome@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" placeholder="Digite sua senha" required>
+          </div>
+          <button type="submit" class="btn-primary">Entrar →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function escolherPerfil(tipo) {
+      const form = document.getElementById('formLogin');
+      const btnCliente = document.getElementById('btnCliente');
+      const btnAdmin = document.getElementById('btnAdmin');
+
+      if (tipo === 'admin') {
+        btnAdmin.classList.add('active');
+        btnCliente.classList.remove('active');
+        form.action = 'admin.html';
+      } else {
+        btnCliente.classList.add('active');
+        btnAdmin.classList.remove('active');
+        form.action = 'dashboard.html';
+      }
+    }
+  </script>
+</body>
+</html>

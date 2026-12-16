@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Meus Agendamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+        <div class="menu-label">ÁREA DO CLIENTE</div>
+        <nav>
+          <a href="dashboard.html" class="nav-item">Início</a>
+          <a href="veiculos.html" class="nav-item">Meus Veículos</a>
+          <a href="agendar.html" class="nav-item">Agendar Atendimento</a>
+          <a href="servicos.html" class="nav-item">Catálogo de Serviços</a>
+          <a href="agendamentos.html" class="nav-item active">Meus Agendamentos</a>
+          <a href="acompanhamento.html" class="nav-item">Acompanhamento</a>
+          <a href="orcamentos.html" class="nav-item">Orçamentos</a>
+        </nav>
+      </div>
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar agendamento...">
+        <div><strong>João da Silva</strong> (Cliente)</div>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h1>Meus Agendamentos</h1>
+          <p class="subtitle" style="margin-bottom: 0;">Acompanhe seus horários marcados na oficina.</p>
+        </div>
+        <a href="agendar.html" class="btn-yellow-sm">+ Novo agendamento</a>
+      </div>
+
+      <div class="panel-box">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid #e1e4e8; color: #656d76;">
+              <th style="padding: 12px;">Data</th>
+              <th style="padding: 12px;">Horário</th>
+              <th style="padding: 12px;">Veículo</th>
+              <th style="padding: 12px;">Serviço</th>
+              <th style="padding: 12px;">Status</th>
+              <th style="padding: 12px;">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #f0f2f5;">
+              <td style="padding: 12px;">15/12/2026</td>
+              <td style="padding: 12px;">10:00</td>
+              <td style="padding: 12px;">Honda CG 160</td>
+              <td style="padding: 12px;">Revisão completa</td>
+              <td style="padding: 12px;"><span class="status-pill">EM MANUTENÇÃO</span></td>
+              <td style="padding: 12px;"><a href="acompanhamento.html" class="btn-outline" style="text-decoration: none; color: inherit;">Acompanhar</a></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px;">20/12/2026</td>
+              <td style="padding: 12px;">14:00</td>
+              <td style="padding: 12px;">Yamaha Fazer 250</td>
+              <td style="padding: 12px;">Troca de Freios</td>
+              <td style="padding: 12px;"><strong>Confirmado</strong></td>
+              <td style="padding: 12px;"><a href="orcamentos.html" class="btn-outline" style="text-decoration: none; color: inherit;">Ver orçamento</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="busca.js"></script>
+</body>
+</html>

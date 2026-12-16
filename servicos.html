@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Catálogo de Serviços</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+        <div class="menu-label">ÁREA DO CLIENTE</div>
+        <nav>
+          <a href="dashboard.html" class="nav-item">Início</a>
+          <a href="veiculos.html" class="nav-item">Meus Veículos</a>
+          <a href="agendar.html" class="nav-item">Agendar Atendimento</a>
+          <a href="servicos.html" class="nav-item active">Catálogo de Serviços</a>
+          <a href="agendamentos.html" class="nav-item">Meus Agendamentos</a>
+          <a href="acompanhamento.html" class="nav-item">Acompanhamento</a>
+          <a href="orcamentos.html" class="nav-item">Orçamentos</a>
+        </nav>
+      </div>
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar serviço...">
+        <div><strong>João da Silva</strong> (Cliente)</div>
+      </div>
+
+      <h1>Catálogo de Serviços</h1>
+      <p class="subtitle">Escolha o serviço ideal para a manutenção da sua moto.</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <span class="badge-yellow">PREVENTIVA</span>
+          <h4 style="margin-top: 8px;">Revisão Completa</h4>
+          <p>Inspeção de 30 itens, troca de óleo, filtros e ajustes gerais.</p>
+          <p style="color: #1f2328; font-weight: bold; font-size: 18px; margin: 14px 0;">R$ 180,00</p>
+          <a href="agendar.html" class="btn-yellow-sm" style="display: inline-block;">Agendar agora</a>
+        </div>
+
+        <div class="card">
+          <span class="badge-yellow">TRANSMISSÃO</span>
+          <h4 style="margin-top: 8px;">Troca de Kit Relação</h4>
+          <p>Substituição completa de coroa, pinhão, corrente e lubrificação.</p>
+          <p style="color: #1f2328; font-weight: bold; font-size: 18px; margin: 14px 0;">R$ 150,00</p>
+          <a href="agendar.html" class="btn-yellow-sm" style="display: inline-block;">Agendar agora</a>
+        </div>
+
+        <div class="card">
+          <span class="badge-yellow">SEGURANÇA</span>
+          <h4 style="margin-top: 8px;">Troca de Freios</h4>
+          <p>Substituição de pastilhas dianteiras, lona traseira e fluido.</p>
+          <p style="color: #1f2328; font-weight: bold; font-size: 18px; margin: 14px 0;">R$ 110,00</p>
+          <a href="agendar.html" class="btn-yellow-sm" style="display: inline-block;">Agendar agora</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="busca.js"></script>
+</body>
+</html>

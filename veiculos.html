@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Meus Veículos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+
+        <div class="menu-label">ÁREA DO CLIENTE</div>
+        <nav>
+          <a href="dashboard.html" class="nav-item">Início</a>
+          <a href="veiculos.html" class="nav-item active">Meus Veículos</a>
+          <a href="agendar.html" class="nav-item">Agendar Atendimento</a>
+          <a href="servicos.html" class="nav-item">Catálogo de Serviços</a>
+          <a href="agendamentos.html" class="nav-item">Meus Agendamentos</a>
+          <a href="acompanhamento.html" class="nav-item">Acompanhamento</a>
+          <a href="orcamentos.html" class="nav-item">Orçamentos</a>
+        </nav>
+      </div>
+
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar veículo ou placa...">
+        <div><strong>Silvia Helena</strong> (Cliente)</div>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h1>Meus Veículos</h1>
+          <p class="subtitle" style="margin-bottom: 0;">Gerencie os veículos vinculados à sua conta.</p>
+        </div>
+        <button class="btn-yellow-sm" onclick="toggleFormVeiculo()">+ Adicionar veículo</button>
+      </div>
+
+      <div id="boxNovoVeiculo" class="panel-box" style="display: none; margin-bottom: 24px;">
+        <h3 style="margin-bottom: 12px;">Cadastrar Nova Moto (Consulta API FIPE)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Marca (API FIPE)</label>
+            <select id="selectMarca" onchange="carregarModelos()">
+              <option value="">Carregando marcas...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Modelo (API FIPE)</label>
+            <select id="selectModelo">
+              <option value="">Selecione primeiro a marca</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ano</label>
+            <input type="number" id="inputAno" value="2024">
+          </div>
+          <div class="form-group">
+            <label>Placa</label>
+            <input type="text" id="inputPlaca" placeholder="Ex: XYZ9A87">
+          </div>
+        </div>
+        <button type="button" class="btn-yellow-sm" onclick="adicionarMotoNaTela()">Salvar Veículo</button>
+      </div>
+
+      <div id="listaVeiculos" class="vehicles-grid">
+        <div class="vehicle-card">
+          <div class="vehicle-banner banner-yellow">🏍️</div>
+          <div class="vehicle-body">
+            <span class="badge-yellow">HONDA</span>
+            <h3>CG 160 Titan</h3>
+            <div class="vehicle-meta">
+              <div>Ano<strong>2020</strong></div>
+              <div>Placa<strong>ABC1D23</strong></div>
+              <div>Quilometragem<strong>28.450 km</strong></div>
+            </div>
+            <div class="vehicle-actions">
+              <button class="btn-outline">Visualizar</button>
+              <button class="btn-outline">Editar</button>
+              <button class="btn-outline" onclick="this.closest('.vehicle-card').remove()">Excluir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-banner banner-dark">🏍️</div>
+          <div class="vehicle-body">
+            <span class="badge-yellow">YAMAHA</span>
+            <h3>Fazer 250 ABS</h3>
+            <div class="vehicle-meta">
+              <div>Ano<strong>2022</strong></div>
+              <div>Placa<strong>DEF4G56</strong></div>
+              <div>Quilometragem<strong>12.680 km</strong></div>
+            </div>
+            <div class="vehicle-actions">
+              <button class="btn-outline">Visualizar</button>
+              <button class="btn-outline">Editar</button>
+              <button class="btn-outline" onclick="this.closest('.vehicle-card').remove()">Excluir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="busca.js"></script>
+  <script>
+    const API_FIPE_BASE = "https://parallelum.com.br" + "/fipe/api/v1/motos";
+
+    async function carregarMarcas() {
+      const selectMarca = document.getElementById("selectMarca");
+      try {
+        const resposta = await fetch(`${API_FIPE_BASE}/marcas`);
+        const marcas = await resposta.json();
+        selectMarca.innerHTML = '<option value="">Selecione a marca...</option>';
+        marcas.forEach((m) => {
+          selectMarca.innerHTML += `<option value="${m.codigo}">${m.nome}</option>`;
+        });
+      } catch (erro) {
+        selectMarca.innerHTML = '<option value="">Erro ao carregar API FIPE</option>';
+      }
+    }
+
+    async function carregarModelos() {
+      const codigoMarca = document.getElementById("selectMarca").value;
+      const selectModelo = document.getElementById("selectModelo");
+      if (!codigoMarca) return;
+
+      selectModelo.innerHTML = '<option value="">Buscando modelos...</option>';
+      try {
+        const resposta = await fetch(`${API_FIPE_BASE}/marcas/${codigoMarca}/modelos`);
+        const dados = await resposta.json();
+        selectModelo.innerHTML = '<option value="">Selecione o modelo...</option>';
+        dados.modelos.forEach((mod) => {
+          selectModelo.innerHTML += `<option value="${mod.nome}">${mod.nome}</option>`;
+        });
+      } catch (erro) {
+        selectModelo.innerHTML = '<option value="">Erro ao carregar modelos</option>';
+      }
+    }
+
+    function toggleFormVeiculo() {
+      const box = document.getElementById("boxNovoVeiculo");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      carregarMarcas();
+    }
+
+    function adicionarMotoNaTela() {
+      const selectMarca = document.getElementById("selectMarca");
+      const marcaTexto = selectMarca.options[selectMarca.selectedIndex]?.text || "MOTO";
+      const modelo = document.getElementById("selectModelo").value;
+      const ano = document.getElementById("inputAno").value || "2024";
+      const placa = document.getElementById("inputPlaca").value.toUpperCase() || "NOV0A00";
+
+      if (!modelo) {
+        alert("Selecione a marca e o modelo da moto!");
+        return;
+      }
+
+      const grid = document.getElementById("listaVeiculos");
+      grid.innerHTML += `
+        <div class="vehicle-card">
+          <div class="vehicle-banner banner-yellow">🏍️</div>
+          <div class="vehicle-body">
+            <span class="badge-yellow">${marcaTexto.toUpperCase()}</span>
+            <h3>${modelo}</h3>
+            <div class="vehicle-meta">
+              <div>Ano<strong>${ano}</strong></div>
+              <div>Placa<strong>${placa}</strong></div>
+              <div>Quilometragem<strong>0 km</strong></div>
+            </div>
+            <div class="vehicle-actions">
+              <button class="btn-outline">Visualizar</button>
+              <button class="btn-outline">Editar</button>
+              <button class="btn-outline" onclick="this.closest('.vehicle-card').remove()">Excluir</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("boxNovoVeiculo").style.display = "none";
+    }
+  </script>
+</body>
+</html>

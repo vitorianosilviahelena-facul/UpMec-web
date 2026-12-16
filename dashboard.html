@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Área do Cliente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+
+        <div class="menu-label">ÁREA DO CLIENTE</div>
+        <nav>
+          <a href="dashboard.html" class="nav-item active">Início</a>
+          <a href="veiculos.html" class="nav-item">Meus Veículos</a>
+          <a href="agendar.html" class="nav-item">Agendar Atendimento</a>
+          <a href="servicos.html" class="nav-item">Catálogo de Serviços</a>
+          <a href="agendamentos.html" class="nav-item">Meus Agendamentos</a>
+          <a href="acompanhamento.html" class="nav-item">Acompanhamento</a>
+          <a href="orcamentos.html" class="nav-item">Orçamentos</a>
+        </nav>
+      </div>
+
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar no sistema...">
+        <div><strong>João da Silva</strong> (Cliente)</div>
+      </div>
+
+      <h1>Olá, João!</h1>
+      <p class="subtitle">Bem-vindo à sua área do cliente. O que vamos cuidar hoje?</p>
+
+      <div class="status-banner">
+        <div>
+          <span class="status-pill">EM MANUTENÇÃO</span>
+          <h3>Sua Honda CG 160 está sendo cuidada</h3>
+          <p style="color: #8b949e; font-size: 14px; margin-top: 4px;">Revisão completa • Previsão de conclusão hoje às 17:30</p>
+        </div>
+        <a href="acompanhamento.html" class="btn-white">Acompanhar em tempo real →</a>
+      </div>
+
+      <h3>Acesso rápido</h3>
+      <div class="cards-grid">
+        <a href="veiculos.html" class="card">
+          <h4>Meus veículos</h4>
+          <p>Gerencie seus veículos cadastrados (2 motos)</p>
+        </a>
+        <a href="agendar.html" class="card">
+          <h4>Agendar atendimento</h4>
+          <p>Escolha o melhor dia e horário para revisão</p>
+        </a>
+        <a href="servicos.html" class="card">
+          <h4>Catálogo de serviços</h4>
+          <p>Conheça todos os nossos serviços disponíveis</p>
+        </a>
+      </div>
+    </main>
+  </div>
+  <script src="busca.js"></script>
+</body>
+</html>

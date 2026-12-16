@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Faturamento & Caixa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+        <div class="menu-label">ADMINISTRAÇÃO</div>
+        <nav>
+          <a href="admin.html" class="nav-item">Controle Geral</a>
+          <a href="admin-fila.html" class="nav-item">Fila de Execução</a>
+          <a href="admin-clientes.html" class="nav-item">Clientes & Motos</a>
+          <a href="admin-financeiro.html" class="nav-item active">Faturamento & Caixa</a>
+        </nav>
+      </div>
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar lançamento...">
+        <div><strong>Heloisa Silva</strong> (Gerente / Admin)</div>
+      </div>
+
+      <h1>Faturamento & Caixa</h1>
+      <p class="subtitle">Resumo financeiro de pagamentos e ordens concluídas.</p>
+
+      <div class="cards-grid" style="margin-bottom: 24px;">
+        <div class="card">
+          <span class="badge-yellow">ENTRADAS HOJE</span>
+          <h2 style="font-size: 32px; margin-top: 8px;">R$ 1.480,00</h2>
+          <p>Pix e Cartão de Crédito</p>
+        </div>
+        <div class="card">
+          <span class="badge-yellow">A RECEBER</span>
+          <h2 style="font-size: 32px; margin-top: 8px;">R$ 440,00</h2>
+          <p>3 serviços em andamento</p>
+        </div>
+        <div class="card">
+          <span class="badge-yellow">FATURAMENTO MENSAL</span>
+          <h2 style="font-size: 32px; margin-top: 8px;">R$ 18.920,00</h2>
+          <p>Meta mensal: 85% atingida</p>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="margin-bottom: 16px;">Últimos Pagamentos Recebidos</h3>
+        <div class="summary-item"><span>#OS-1840 • Revisão Geral (João da Silva) — Pix</span><strong>R$ 180,00</strong></div>
+        <div class="summary-item"><span>#OS-1839 • Troca de Relação (Kauã Dos Anjos) — Cartão</span><strong>R$ 150,00</strong></div>
+        <div class="summary-item" style="border-bottom: none;"><span>#OS-1838 • Troca de Freio (José Yrison) — Dinheiro</span><strong>R$ 110,00</strong></div>
+      </div>
+    </main>
+  </div>
+  <script src="busca.js"></script>
+</body>
+</html>

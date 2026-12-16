@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Painel Administrativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+
+        <div class="menu-label">ADMINISTRAÇÃO</div>
+        <nav>
+          <a href="admin.html" class="nav-item active">Controle Geral</a>
+          <a href="admin-fila.html" class="nav-item">Fila de Execução</a>
+          <a href="admin-clientes.html" class="nav-item">Clientes & Motos</a>
+          <a href="admin-financeiro.html" class="nav-item">Faturamento & Caixa</a>
+        </nav>
+      </div>
+
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar placa, cliente ou OS...">
+        <div><strong>Heloisa Silva</strong> (Gerente / Admin)</div>
+      </div>
+
+      <h1>Controle Geral da Oficina</h1>
+      <p class="subtitle">Visão em tempo real dos atendimentos e faturamento de hoje.</p>
+
+      <div class="cards-grid" style="margin-bottom: 24px;">
+        <div class="card">
+          <span class="badge-yellow">NO PÁTIO AGORA</span>
+          <h2 style="font-size: 32px; margin-top: 8px;">6 motos</h2>
+          <p>4 em manutenção • 2 aguardando peça</p>
+        </div>
+        <div class="card">
+          <span class="badge-yellow">AGENDADOS HOJE</span>
+          <h2 style="font-size: 32px; margin-top: 8px;">10 serviços</h2>
+          <p>8 confirmados • 2 pendentes</p>
+        </div>
+        <div class="card">
+          <span class="badge-yellow">FATURAMENTO DO DIA</span>
+          <h2 style="font-size: 32px; margin-top: 8px;">R$ 1.480,00</h2>
+          <p>5 ordens de serviço concluídas</p>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="margin-bottom: 16px;">Fila de Execução (Mecânicos)</h3>
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid #e1e4e8; color: #656d76;">
+              <th style="padding: 12px;">OS</th>
+              <th style="padding: 12px;">Cliente</th>
+              <th style="padding: 12px;">Moto / Placa</th>
+              <th style="padding: 12px;">Mecânico</th>
+              <th style="padding: 12px;">Status</th>
+              <th style="padding: 12px;">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #f0f2f5;">
+              <td style="padding: 12px;"><strong>#1842</strong></td>
+              <td style="padding: 12px;">Silvia Helena</td>
+              <td style="padding: 12px;">Honda CG 160 • ABC1D23</td>
+              <td style="padding: 12px;">Alan Ferreira</td>
+              <td style="padding: 12px;"><span class="status-pill">EM MANUTENÇÃO</span></td>
+              <td style="padding: 12px;"><button class="btn-outline" onclick="alert('Status atualizado para Concluído!')">Finalizar OS</button></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px;"><strong>#1843</strong></td>
+              <td style="padding: 12px;">Maria Thuane</td>
+              <td style="padding: 12px;">Yamaha Fazer 250 • DEF4G56</td>
+              <td style="padding: 12px;">Marcos Oliveira</td>
+              <td style="padding: 12px;"><strong>Aguardando Aprovação</strong></td>
+              <td style="padding: 12px;"><button class="btn-outline" onclick="alert('Orçamento enviado por WhatsApp!')">Enviar Orçamento</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="busca.js"></script>
+</body>
+</html>

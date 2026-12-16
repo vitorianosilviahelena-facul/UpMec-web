@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpMec - Acompanhamento do Atendimento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">U</div>
+          <span>UpMec</span>
+        </div>
+
+        <div class="menu-label">ÁREA DO CLIENTE</div>
+        <nav>
+          <a href="dashboard.html" class="nav-item">Início</a>
+          <a href="veiculos.html" class="nav-item">Meus Veículos</a>
+          <a href="agendar.html" class="nav-item">Agendar Atendimento</a>
+          <a href="servicos.html" class="nav-item">Catálogo de Serviços</a>
+          <a href="agendamentos.html" class="nav-item">Meus Agendamentos</a>
+          <a href="acompanhamento.html" class="nav-item active">Acompanhamento</a>
+          <a href="orcamentos.html" class="nav-item">Orçamentos</a>
+        </nav>
+      </div>
+
+      <a href="index.html" class="nav-item">← Sair</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <input type="text" class="search-bar" placeholder="Buscar no sistema...">
+        <div><strong>João da Silva</strong> (Cliente)</div>
+      </div>
+
+      <h1>Acompanhamento do Atendimento</h1>
+      <p class="subtitle">Atualizações em tempo real sobre o seu veículo.</p>
+
+      <div class="status-banner">
+        <div>
+          <span class="status-pill">EM MANUTENÇÃO</span>
+          <h3>Seu veículo está em manutenção.</h3>
+          <p style="color: #8b949e; font-size: 14px; margin-top: 4px;">Nossa equipe está trabalhando na revisão completa da sua Honda CG 160.</p>
+        </div>
+        <span style="color: #3fb950; font-weight: bold; font-size: 13px;">● ATUALIZADO AGORA</span>
+      </div>
+
+      <div class="booking-layout">
+        <div class="panel-box">
+          <div style="display: flex; justify-content: space-between;">
+            <div>
+              <strong>Progresso do atendimento</strong>
+              <p class="subtitle" style="margin-bottom: 0;">Ordem de serviço #OS-1842</p>
+            </div>
+            <strong style="font-size: 20px;">70%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="timeline-step">
+            <div>
+              <strong>1. Agendamento confirmado</strong>
+              <p class="subtitle" style="margin-bottom: 0;">20 mai • 14:32</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div>
+              <strong>2. Veículo recebido</strong>
+              <p class="subtitle" style="margin-bottom: 0;">22 mai • 09:48</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div>
+              <strong>3. Em avaliação técnica</strong>
+              <p class="subtitle" style="margin-bottom: 0;">22 mai • 10:15</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div>
+              <strong>4. Em manutenção (Etapa atual)</strong>
+              <p class="subtitle" style="margin-bottom: 0;">Troca de óleo concluída. Equipe verificando sistema de freios e transmissão.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="margin-bottom: 16px;">Detalhes do serviço</h3>
+          <div class="summary-line"><span>Veículo</span><strong>Honda CG 160 Titan</strong></div>
+          <div class="summary-line"><span>Serviço atual</span><strong>Revisão do sistema de freios</strong></div>
+          <div class="summary-line"><span>Mecânico</span><strong>Marcos Oliveira</strong></div>
+          <div class="summary-line" style="border-bottom: none;"><span>Previsão</span><strong>Hoje, às 17:30</strong></div>
+
+          <div style="background: #f8f9fa; padding: 14px; border-radius: 8px; margin-top: 16px; font-size: 13px;">
+            <strong>Observação do mecânico:</strong>
+            <p style="color: #656d76; margin-top: 4px;">"Identificamos desgaste normal das pastilhas. O restante está em ótimas condições."</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
