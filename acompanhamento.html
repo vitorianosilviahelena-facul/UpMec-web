@@ -33,76 +33,92 @@
     <main class="main-content">
       <div class="topbar">
         <input type="text" class="search-bar" placeholder="Buscar no sistema...">
-        <div><strong>Silvia Helena</strong> (Cliente)</div>
+        <div><strong>Cliente</strong> (Cliente)</div>
       </div>
 
       <h1>Acompanhamento do Atendimento</h1>
       <p class="subtitle">Atualizações em tempo real sobre o seu veículo.</p>
 
-      <div class="status-banner">
-        <div>
-          <span class="status-pill">EM MANUTENÇÃO</span>
-          <h3>Seu veículo está em manutenção.</h3>
-          <p style="color: #8b949e; font-size: 14px; margin-top: 4px;">Nossa equipe está trabalhando na revisão completa da sua Honda CG 160.</p>
-        </div>
-        <span style="color: #3fb950; font-weight: bold; font-size: 13px;">● ATUALIZADO AGORA</span>
+      <!-- ESTADO VAZIO REAL -->
+      <div id="boxSemAcompanhamento" class="panel-box" style="text-align: center; padding: 40px;">
+        <h3>Nenhum atendimento em andamento</h3>
+        <p class="subtitle" style="margin-top: 8px;">Assim que você agendar uma revisão, o status em tempo real aparecerá aqui.</p>
+        <a href="agendar.html" class="btn-yellow-sm" style="display: inline-block;">Agendar agora</a>
       </div>
 
-      <div class="booking-layout">
-        <div class="panel-box">
-          <div style="display: flex; justify-content: space-between;">
-            <div>
-              <strong>Progresso do atendimento</strong>
-              <p class="subtitle" style="margin-bottom: 0;">Ordem de serviço #OS-1842</p>
-            </div>
-            <strong style="font-size: 20px;">70%</strong>
+      <!-- ESTADO COM AGENDAMENTO REAL -->
+      <div id="boxComAcompanhamento" style="display: none;">
+        <div class="status-banner">
+          <div>
+            <span class="status-pill">AGENDAMENTO CONFIRMADO</span>
+            <h3 id="acompTitulo">Seu veículo está agendado na oficina.</h3>
+            <p id="acompSubtitulo" style="color: #8b949e; font-size: 14px; margin-top: 4px;"></p>
           </div>
-
-          <div class="progress-track">
-            <div class="progress-fill"></div>
-          </div>
-
-          <div class="timeline-step">
-            <div>
-              <strong>1. Agendamento confirmado</strong>
-              <p class="subtitle" style="margin-bottom: 0;">20 mai • 14:32</p>
-            </div>
-          </div>
-          <div class="timeline-step">
-            <div>
-              <strong>2. Veículo recebido</strong>
-              <p class="subtitle" style="margin-bottom: 0;">22 mai • 09:48</p>
-            </div>
-          </div>
-          <div class="timeline-step">
-            <div>
-              <strong>3. Em avaliação técnica</strong>
-              <p class="subtitle" style="margin-bottom: 0;">22 mai • 10:15</p>
-            </div>
-          </div>
-          <div class="timeline-step">
-            <div>
-              <strong>4. Em manutenção (Etapa atual)</strong>
-              <p class="subtitle" style="margin-bottom: 0;">Troca de óleo concluída. Equipe verificando sistema de freios e transmissão.</p>
-            </div>
-          </div>
+          <span style="color: #3fb950; font-weight: bold; font-size: 13px;">● ATUALIZADO AGORA</span>
         </div>
 
-        <div class="panel-box">
-          <h3 style="margin-bottom: 16px;">Detalhes do serviço</h3>
-          <div class="summary-line"><span>Veículo</span><strong>Honda CG 160 Titan</strong></div>
-          <div class="summary-line"><span>Serviço atual</span><strong>Revisão do sistema de freios</strong></div>
-          <div class="summary-line"><span>Mecânico</span><strong>Alan Ferreira</strong></div>
-          <div class="summary-line" style="border-bottom: none;"><span>Previsão</span><strong>Hoje, às 17:30</strong></div>
+        <div class="booking-layout">
+          <div class="panel-box">
+            <div style="display: flex; justify-content: space-between;">
+              <div>
+                <strong>Progresso do atendimento</strong>
+                <p class="subtitle" style="margin-bottom: 0;">Ordem de serviço #OS-1845</p>
+              </div>
+              <strong style="font-size: 20px;">25%</strong>
+            </div>
 
-          <div style="background: #f8f9fa; padding: 14px; border-radius: 8px; margin-top: 16px; font-size: 13px;">
-            <strong>Observação do mecânico:</strong>
-            <p style="color: #656d76; margin-top: 4px;">"Identificamos desgaste normal das pastilhas. O restante está em ótimas condições."</p>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 25%;"></div>
+            </div>
+
+            <div class="timeline-step">
+              <div>
+                <strong>1. Agendamento confirmado (Etapa atual)</strong>
+                <p class="subtitle" style="margin-bottom: 0;" id="acompDataHora"></p>
+              </div>
+            </div>
+            <div class="timeline-step" style="border-left-color: #d0d7de; opacity: 0.6;">
+              <div>
+                <strong>2. Recebimento do veículo na oficina</strong>
+                <p class="subtitle" style="margin-bottom: 0;">Aguardando chegada na data marcada</p>
+              </div>
+            </div>
+            <div class="timeline-step" style="border-left-color: #d0d7de; opacity: 0.6;">
+              <div>
+                <strong>3. Execução do serviço</strong>
+                <p class="subtitle" style="margin-bottom: 0;">Pendente</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3 style="margin-bottom: 16px;">Detalhes do serviço</h3>
+            <div class="summary-line"><span>Veículo</span><strong id="acompVeiculo">-</strong></div>
+            <div class="summary-line"><span>Serviço</span><strong id="acompServico">-</strong></div>
+            <div class="summary-line"><span>Mecânico</span><strong>Alan Ferreira</strong></div>
+            <div class="summary-line" style="border-bottom: none;"><span>Data / Hora</span><strong id="acompPrevisao">-</strong></div>
           </div>
         </div>
       </div>
     </main>
   </div>
+
   <script src="busca.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const usuario = JSON.parse(localStorage.getItem("upmec_usuario_logado") || '{"agendamentos":[]}');
+      const ultimo = (usuario.agendamentos || []).slice(-1)[0];
+
+      if (ultimo) {
+        document.getElementById("boxSemAcompanhamento").style.display = "none";
+        document.getElementById("boxComAcompanhamento").style.display = "block";
+        document.getElementById("acompSubtitulo").innerText = `Serviço: ${ultimo.servico} (${ultimo.veiculo})`;
+        document.getElementById("acompDataHora").innerText = `Agendado para ${ultimo.data} às ${ultimo.horario}`;
+        document.getElementById("acompVeiculo").innerText = ultimo.veiculo;
+        document.getElementById("acompServico").innerText = ultimo.servico;
+        document.getElementById("acompPrevisao").innerText = `${ultimo.data} • ${ultimo.horario}`;
+      }
+    });
+  </script>
 </body>
 </html>

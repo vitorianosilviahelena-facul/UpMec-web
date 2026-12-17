@@ -35,7 +35,7 @@ body {
 }
 
 .brand-icon {
-  background-color: #f5b800;
+  background-color: #FFD600;
   color: #181a1f;
   width: 40px;
   height: 40px;
@@ -53,7 +53,7 @@ body {
 }
 
 .badge-yellow {
-  color: #f5b800;
+  color: #FFD600;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
@@ -132,7 +132,7 @@ body {
 
 .btn-primary {
   width: 100%;
-  background-color: #f5b800;
+  background-color: #FFD600;
   color: #181a1f;
   border: none;
   padding: 14px;
@@ -144,7 +144,7 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: #e0a800;
+  background-color: #f0c800;
 }
 
 /* --- PAINEL PRINCIPAL E SIDEBAR --- */
@@ -183,7 +183,7 @@ body {
 
 .nav-item.active,
 .nav-item:hover {
-  background-color: #f5b800;
+  background-color: #FFD600;
   color: #181a1f;
   font-weight: 700;
 }
@@ -220,7 +220,7 @@ body {
 }
 
 .status-pill {
-  background-color: #f5b800;
+  background-color: #FFD600;
   color: #181a1f;
   font-size: 11px;
   font-weight: bold;
@@ -257,7 +257,7 @@ body {
 }
 
 .card:hover {
-  border-color: #f5b800;
+  border-color: #FFD600;
 }
 
 .card h4 {
@@ -279,7 +279,7 @@ body {
 }
 
 .btn-yellow-sm {
-  background-color: #f5b800;
+  background-color: #FFD600;
   color: #181a1f;
   padding: 10px 18px;
   border-radius: 8px;
@@ -291,7 +291,7 @@ body {
 }
 
 .btn-yellow-sm:hover {
-  background-color: #e0a800;
+  background-color: #f0c800;
 }
 
 .vehicles-grid {
@@ -317,7 +317,7 @@ body {
 }
 
 .banner-yellow {
-  background-color: #f5b800;
+  background-color: #FFD600;
   color: #181a1f;
 }
 
@@ -401,8 +401,8 @@ body {
 }
 
 .time-slot.selected {
-  background-color: #f5b800;
-  border-color: #f5b800;
+  background-color: #FFD600;
+  border-color: #FFD600;
   color: #181a1f;
 }
 
@@ -428,12 +428,12 @@ body {
 .progress-fill {
   width: 70%;
   height: 100%;
-  background-color: #f5b800;
+  background-color: #FFD600;
 }
 
 .timeline-step {
   padding: 12px 0 12px 16px;
-  border-left: 3px solid #f5b800;
+  border-left: 3px solid #FFD600;
   margin-bottom: 12px;
 }
 

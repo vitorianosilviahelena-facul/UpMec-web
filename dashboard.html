@@ -33,26 +33,27 @@
     <main class="main-content">
       <div class="topbar">
         <input type="text" class="search-bar" placeholder="Buscar no sistema...">
-        <div><strong>João da Silva</strong> (Cliente)</div>
+        <div><strong>Cliente</strong> (Cliente)</div>
       </div>
 
-      <h1>Olá, João!</h1>
+      <h1>Olá!</h1>
       <p class="subtitle">Bem-vindo à sua área do cliente. O que vamos cuidar hoje?</p>
 
-      <div class="status-banner">
+      <!-- BANNER DINÂMICO: começa vazio se não houver agendamento -->
+      <div class="status-banner" id="bannerStatus">
         <div>
-          <span class="status-pill">EM MANUTENÇÃO</span>
-          <h3>Sua Honda CG 160 está sendo cuidada</h3>
-          <p style="color: #8b949e; font-size: 14px; margin-top: 4px;">Revisão completa • Previsão de conclusão hoje às 17:30</p>
+          <span class="status-pill" id="bannerPill">SEM ATENDIMENTO ATIVO</span>
+          <h3 id="bannerTitulo">Você ainda não possui nenhum agendamento em andamento</h3>
+          <p id="bannerDesc" style="color: #8b949e; font-size: 14px; margin-top: 4px;">Cadastre sua moto e agende uma revisão para acompanhar tudo por aqui.</p>
         </div>
-        <a href="acompanhamento.html" class="btn-white">Acompanhar em tempo real →</a>
+        <a href="veiculos.html" id="bannerBtn" class="btn-white">Cadastrar minha moto →</a>
       </div>
 
       <h3>Acesso rápido</h3>
       <div class="cards-grid">
         <a href="veiculos.html" class="card">
           <h4>Meus veículos</h4>
-          <p>Gerencie seus veículos cadastrados (2 motos)</p>
+          <p id="cardQtdVeiculos">Nenhum veículo cadastrado ainda</p>
         </a>
         <a href="agendar.html" class="card">
           <h4>Agendar atendimento</h4>
@@ -65,6 +66,35 @@
       </div>
     </main>
   </div>
+
   <script src="busca.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const usuario = JSON.parse(localStorage.getItem("upmec_usuario_logado") || "null");
+      if (!usuario) return;
+
+      const qtdMotos = (usuario.veiculos || []).length;
+      document.getElementById("cardQtdVeiculos").innerText =
+        qtdMotos === 0
+          ? "Nenhum veículo cadastrado ainda"
+          : `${qtdMotos} veículo(s) cadastrado(s)`;
+
+      const ultimoAgendamento = (usuario.agendamentos || []).slice(-1)[0];
+      if (ultimoAgendamento) {
+        document.getElementById("bannerPill").innerText = "AGENDADO • EM ANDAMENTO";
+        document.getElementById("bannerTitulo").innerText = `Sua ${ultimoAgendamento.veiculo} está agendada`;
+        document.getElementById("bannerDesc").innerText = `${ultimoAgendamento.servico} • Data: ${ultimoAgendamento.data} às ${ultimoAgendamento.horario}`;
+        const btn = document.getElementById("bannerBtn");
+        btn.innerText = "Acompanhar em tempo real →";
+        btn.href = "acompanhamento.html";
+      } else if (qtdMotos > 0) {
+        document.getElementById("bannerTitulo").innerText = "Sua moto já está cadastrada!";
+        document.getElementById("bannerDesc").innerText = "Agora escolha um serviço, data e horário para seu atendimento.";
+        const btn = document.getElementById("bannerBtn");
+        btn.innerText = "Agendar atendimento →";
+        btn.href = "agendar.html";
+      }
+    });
+  </script>
 </body>
 </html>

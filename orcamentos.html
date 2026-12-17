@@ -31,24 +31,31 @@
     <main class="main-content">
       <div class="topbar">
         <input type="text" class="search-bar" placeholder="Buscar orçamento...">
-        <div><strong>Silvia Helena</strong> (Cliente)</div>
+        <div><strong>Cliente</strong> (Cliente)</div>
       </div>
 
       <h1>Meus Orçamentos</h1>
       <p class="subtitle">Aprove ou recuse os orçamentos gerados pela equipe técnica.</p>
 
-      <div class="panel-box" style="max-width: 650px;">
+      <!-- ESTADO VAZIO REAL -->
+      <div id="boxSemOrcamento" class="panel-box" style="text-align: center; padding: 40px;">
+        <h3>Nenhum orçamento disponível</h3>
+        <p class="subtitle" style="margin-top: 8px;">Você ainda não possui agendamentos para geração de orçamento.</p>
+        <a href="agendar.html" class="btn-yellow-sm" style="display: inline-block;">Agendar serviço</a>
+      </div>
+
+      <!-- ORÇAMENTO REAL GERADO A PARTIR DO AGENDAMENTO -->
+      <div id="boxComOrcamento" class="panel-box" style="max-width: 650px; display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
           <div>
-            <span class="badge-yellow">ORÇAMENTO #0042</span>
-            <h3 style="margin-top: 6px;">Revisão Completa • Honda CG 160</h3>
+            <span class="badge-yellow">ORÇAMENTO #0045</span>
+            <h3 id="orcTitulo" style="margin-top: 6px;">Serviço</h3>
           </div>
-          <strong style="font-size: 22px;">R$ 180,00</strong>
+          <strong id="orcValorTotal" style="font-size: 22px;">R$ 180,00</strong>
         </div>
 
-        <div class="summary-item"><span>Óleo Mobil 10W30 + Filtro</span><strong>R$ 65,00</strong></div>
-        <div class="summary-item"><span>Pastilha de freio dianteira</span><strong>R$ 45,00</strong></div>
-        <div class="summary-item"><span>Mão de obra especializada</span><strong>R$ 70,00</strong></div>
+        <div class="summary-item"><span>Peças e insumos originais</span><strong>R$ 110,00</strong></div>
+        <div class="summary-item"><span>Mão de obra especializada (Alan Ferreira)</span><strong>R$ 70,00</strong></div>
 
         <div style="display: flex; gap: 12px; margin-top: 20px;">
           <button class="btn-yellow-sm" onclick="alert('Orçamento aprovado com sucesso!')">✓ Aprovar Orçamento</button>
@@ -57,6 +64,19 @@
       </div>
     </main>
   </div>
+
   <script src="busca.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const usuario = JSON.parse(localStorage.getItem("upmec_usuario_logado") || '{"agendamentos":[]}');
+      const ultimo = (usuario.agendamentos || []).slice(-1)[0];
+
+      if (ultimo) {
+        document.getElementById("boxSemOrcamento").style.display = "none";
+        document.getElementById("boxComOrcamento").style.display = "block";
+        document.getElementById("orcTitulo").innerText = `${ultimo.servico} • ${ultimo.veiculo}`;
+      }
+    });
+  </script>
 </body>
 </html>
