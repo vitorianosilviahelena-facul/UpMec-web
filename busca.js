@@ -1,30 +1,41 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. FILTRO DE BUSCA EM TEMPO REAL
   const campoBusca = document.querySelector(".search-bar");
-  if (!campoBusca) return;
-
-  // Função para remover acentos e facilitar a busca
   const limparTexto = (str) =>
     str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-  campoBusca.addEventListener("input", () => {
-    const termo = limparTexto(campoBusca.value);
+  if (campoBusca) {
+    campoBusca.addEventListener("input", () => {
+      const termo = limparTexto(campoBusca.value);
 
-    // 1. Filtra cartões (Início, Serviços, Veículos, Fila de Execução, Faturamento)
-    document.querySelectorAll(".card, .vehicle-card").forEach((card) => {
-      const texto = limparTexto(card.innerText);
-      card.style.display = texto.includes(termo) ? "" : "none";
-    });
+      document.querySelectorAll(".card, .vehicle-card").forEach((card) => {
+        card.style.display = limparTexto(card.innerText).includes(termo) ? "" : "none";
+      });
 
-    // 2. Filtra linhas de tabelas (Agendamentos, Clientes, Controle Geral)
-    document.querySelectorAll("tbody tr").forEach((linha) => {
-      const texto = limparTexto(linha.innerText);
-      linha.style.display = texto.includes(termo) ? "" : "none";
-    });
+      document.querySelectorAll("tbody tr").forEach((linha) => {
+        linha.style.display = limparTexto(linha.innerText).includes(termo) ? "" : "none";
+      });
 
-    // 3. Filtra itens de lista (Faturamento & Caixa, Orçamentos)
-    document.querySelectorAll(".summary-item").forEach((item) => {
-      const texto = limparTexto(item.innerText);
-      item.style.display = texto.includes(termo) ? "" : "none";
+      document.querySelectorAll(".summary-item").forEach((item) => {
+        item.style.display = limparTexto(item.innerText).includes(termo) ? "" : "none";
+      });
     });
-  });
+  }
+
+  // 2. ATUALIZA O NOME DA PESSOA LOGADA NO TOPO DE TODAS AS TELAS DO CLIENTE
+  const dadosSalvos = localStorage.getItem("upmec_usuario_logado");
+  if (dadosSalvos && !window.location.pathname.includes("admin")) {
+    const usuario = JSON.parse(dadosSalvos);
+    const primeiroNome = usuario.nome.split(" ")[0];
+
+    const topoUsuario = document.querySelector(".topbar div strong");
+    if (topoUsuario) {
+      topoUsuario.innerText = usuario.nome;
+    }
+
+    const saudacao = document.querySelector("h1");
+    if (saudacao && saudacao.innerText.startsWith("Olá,")) {
+      saudacao.innerText = `Olá, ${primeiroNome}!`;
+    }
+  }
 });

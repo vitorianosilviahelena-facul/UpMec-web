@@ -23,45 +23,137 @@
 
     <div class="login-right">
       <div class="login-box">
-        <span class="badge-yellow">Bem-vindo de volta</span>
-        <h2>Acesse sua conta</h2>
-        <p class="subtitle">Entre com seu e-mail e senha para continuar.</p>
+        <span class="badge-yellow" id="tagTopo">Bem-vindo de volta</span>
+        <h2 id="tituloTela">Acesse sua conta</h2>
+        <p class="subtitle" id="subtituloTela">Entre com seu e-mail e senha para continuar.</p>
 
-        <div class="role-switch">
-          <button type="button" id="btnCliente" class="active" onclick="escolherPerfil('cliente')">Sou cliente</button>
-          <button type="button" id="btnAdmin" onclick="escolherPerfil('admin')">Sou administrador</button>
+        <div class="role-switch" style="margin-bottom: 12px;">
+          <button type="button" id="abaEntrar" class="active" onclick="alternarModo('entrar')">Já tenho conta</button>
+          <button type="button" id="abaCadastrar" onclick="alternarModo('cadastrar')">Criar conta (Cliente)</button>
         </div>
 
-        <form id="formLogin" action="dashboard.html">
+        <div id="blocoLogin">
+          <div class="role-switch">
+            <button type="button" id="btnCliente" class="active" onclick="escolherPerfil('cliente')">Sou cliente</button>
+            <button type="button" id="btnAdmin" onclick="escolherPerfil('admin')">Sou administrador</button>
+          </div>
+
+          <form id="formLogin" onsubmit="fazerLogin(event)">
+            <div class="form-group">
+              <label>E-mail ou usuário</label>
+              <input type="email" id="loginEmail" placeholder="nome@exemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label>Senha</label>
+              <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+            </div>
+            <button type="submit" class="btn-primary">Entrar →</button>
+          </form>
+        </div>
+
+        <form id="formCadastro" style="display: none;" onsubmit="cadastrarCliente(event)">
           <div class="form-group">
-            <label>E-mail ou usuário</label>
-            <input type="email" placeholder="nome@exemplo.com" required>
+            <label>Nome completo</label>
+            <input type="text" id="cadNome" placeholder="Ex: Silvia Helena" required>
           </div>
           <div class="form-group">
-            <label>Senha</label>
-            <input type="password" placeholder="Digite sua senha" required>
+            <label>E-mail</label>
+            <input type="email" id="cadEmail" placeholder="silvia@exemplo.com" required>
           </div>
-          <button type="submit" class="btn-primary">Entrar →</button>
+          <div class="form-group">
+            <label>Criar senha</label>
+            <input type="password" id="cadSenha" placeholder="Mínimo 4 caracteres" required>
+          </div>
+          <button type="submit" class="btn-primary">Salvar cadastro e entrar →</button>
         </form>
       </div>
     </div>
   </div>
 
   <script>
-    function escolherPerfil(tipo) {
-      const form = document.getElementById('formLogin');
-      const btnCliente = document.getElementById('btnCliente');
-      const btnAdmin = document.getElementById('btnAdmin');
+    let perfilAtual = 'cliente';
 
-      if (tipo === 'admin') {
-        btnAdmin.classList.add('active');
-        btnCliente.classList.remove('active');
-        form.action = 'admin.html';
+    function alternarModo(modo) {
+      const blocoLogin = document.getElementById('blocoLogin');
+      const formCadastro = document.getElementById('formCadastro');
+      const abaEntrar = document.getElementById('abaEntrar');
+      const abaCadastrar = document.getElementById('abaCadastrar');
+
+      if (modo === 'cadastrar') {
+        blocoLogin.style.display = 'none';
+        formCadastro.style.display = 'block';
+        abaCadastrar.classList.add('active');
+        abaEntrar.classList.remove('active');
+        document.getElementById('tagTopo').innerText = 'Novo por aqui?';
+        document.getElementById('tituloTela').innerText = 'Crie sua conta';
+        document.getElementById('subtituloTela').innerText = 'Seu cadastro ficará salvo para os próximos acessos.';
       } else {
-        btnCliente.classList.add('active');
-        btnAdmin.classList.remove('active');
-        form.action = 'dashboard.html';
+        blocoLogin.style.display = 'block';
+        formCadastro.style.display = 'none';
+        abaEntrar.classList.add('active');
+        abaCadastrar.classList.remove('active');
+        document.getElementById('tagTopo').innerText = 'Bem-vindo de volta';
+        document.getElementById('tituloTela').innerText = 'Acesse sua conta';
+        document.getElementById('subtituloTela').innerText = 'Entre com seu e-mail e senha para continuar.';
       }
+    }
+
+    function escolherPerfil(tipo) {
+      perfilAtual = tipo;
+      document.getElementById('btnCliente').classList.toggle('active', tipo === 'cliente');
+      document.getElementById('btnAdmin').classList.toggle('active', tipo === 'admin');
+    }
+
+    function cadastrarCliente(e) {
+      e.preventDefault();
+      const nome = document.getElementById('cadNome').value.trim();
+      const email = document.getElementById('cadEmail').value.trim().toLowerCase();
+      const senha = document.getElementById('cadSenha').value;
+
+      const clientes = JSON.parse(localStorage.getItem('upmec_clientes') || '[]');
+      const jaExiste = clientes.find(c => c.email === email);
+
+      if (jaExiste) {
+        alert('Este e-mail já está cadastrado! Vá em "Já tenho conta" para entrar.');
+        alternarModo('entrar');
+        document.getElementById('loginEmail').value = email;
+        return;
+      }
+
+      const novoCliente = { nome, email, senha };
+      clientes.push(novoCliente);
+      localStorage.setItem('upmec_clientes', JSON.stringify(clientes));
+      localStorage.setItem('upmec_usuario_logado', JSON.stringify(novoCliente));
+
+      alert(`Cadastro realizado com sucesso! Bem-vindo(a), ${nome}.`);
+      window.location.href = 'dashboard.html';
+    }
+
+    function fazerLogin(e) {
+      e.preventDefault();
+      if (perfilAtual === 'admin') {
+        window.location.href = 'admin.html';
+        return;
+      }
+
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const senha = document.getElementById('loginSenha').value;
+      const clientes = JSON.parse(localStorage.getItem('upmec_clientes') || '[]');
+      const encontrado = clientes.find(c => c.email === email);
+
+      if (encontrado) {
+        if (encontrado.senha !== senha) {
+          alert('Senha incorreta para este e-mail cadastrado!');
+          return;
+        }
+        localStorage.setItem('upmec_usuario_logado', JSON.stringify(encontrado));
+      } else {
+        const nomeDoEmail = email.split('@')[0].replace(/[._]/g, ' ');
+        const nomeFormatado = nomeDoEmail.replace(/\b\w/g, l => l.toUpperCase());
+        localStorage.setItem('upmec_usuario_logado', JSON.stringify({ nome: nomeFormatado, email }));
+      }
+
+      window.location.href = 'dashboard.html';
     }
   </script>
 </body>
